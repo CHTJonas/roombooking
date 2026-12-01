@@ -12,33 +12,13 @@ The site runs as a [Ruby on Rails](https://rubyonrails.org/) application with ba
 [Postgres](https://www.postgresql.org/) is used as the backend database of choice and [Redis](https://redis.io/) to store in-memory data.
 
 ## Installation
-There are two officially supported methods of installation:
 
-1. Docker is the preferred choice for those running Windows, or for people who want to get hands on and coding as soon as possible.
-2. A native installation is more useful for developing advanced features, testing & instrumenting or for those that have trouble with the Docker process. It does, however, require you to be running a [UNIX-like](https://en.wikipedia.org/wiki/Unix-like) operating system.
+The officially supported method of installation is a native install.
 
-During the setup you'll be prompted for your Camdram API credentials which you can obtain by registering [here](https://www.camdram.net/api/apps/new).
-
-### Docker Install
-[Docker](https://www.docker.com/get-started) is a lightning-fast way to get a development environment setup with minimal fuss by running virtualised containers on your machine.
-This cross-platform process should work on Windows, macOS and Linux, although there will be something of a performance degradation on macOS when compared to a native installation.
-
-1. `git clone https://github.com/CHTJonas/roombooking.git`
-2. `cd roombooking`
-3. `docker-compose build`
-4. `docker-compose run --rm web "bin/setup"`
-5. `docker-compose up`
-
-This will spin up several Docker containers and the logs will appear in the foreground of your terminal window.
-Press Ctrl+C *once* to gracefully stop and bring down all containers.
-If you need to rebuild the Docker container for any reason (eg. after installing new Gems) then type `docker-compose down --volumes --remove-orphans` at the terminal prompt and repeat from step 3 above.
-If you're developing on top of Microsoft Windows then you need to ensure that you checkout and checkin source code with UNIX-style line endings (LF).
-This can usually be achieved by running `git clone https://github.com/CHTJonas/roombooking.git --config core.autocrlf=input` and/or by working with a modern text editor or IDE that preserves line endings.
-
-### Native Install
 Installing from source is relatively easy and should work on anything UNIX-like including the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
-You'll need both Postgres and Redis setup locally which, if you're running Debian or Ubuntu, can be achieved by typing `sudo apt install postgresql redis` at a terminal.
-Note that your user account will need `CREATE/DROP DATABASE` privileges for the initial setup but not thereafter.
+Your system will need a working compatible version of Ruby; [rbenv](https://github.com/rbenv/rbenv) is probably the easiest way to set this up.
+You'll also need both Postgres and Redis set up locally which, if you're running Debian or Ubuntu, can be achieved by typing `sudo apt install postgresql redis` at a terminal.
+Note that your user account will need `CREATE/DROP DATABASE` privileges for the initial setup, but not thereafter.
 
 1. `git clone https://github.com/CHTJonas/roombooking.git`
 2. `cd roombooking`
@@ -51,6 +31,7 @@ To optionally start Sidekiq to process background jobs you can run `bundle exec 
 Pressing Ctrl+C will interrupt and shutdown either one of these.
 
 ## Contributing
+
 Anyone may contribute to the project and bug reports or feature requests are warmly welcomed!
 Please familiarise yourself with the [contributing guidelines](https://github.com/CHTJonas/roombooking/blob/master/CONTRIBUTING.md) before you get started.
 If you decide you want to write some code yourself:
@@ -80,6 +61,7 @@ You should be able to do this automatically by installing an [EditorConfig compa
 Management of the project is meritocratic; those who have a reasonable number of accepted contributions will be granted access to commit straight to the `master` branch of this repository.
 
 ## Copyright
-Copyright (c) 2018–2022 Charlie Jonas and contributors.
+
+Copyright (c) 2018 Charlie Jonas and contributors.
 The ADC Room Booking System software is released under Version 3 of the GNU General Public License.
 See the LICENSE file for full details.
